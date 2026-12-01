@@ -2236,6 +2236,10 @@ html.lite .stg>*{animation:none!important}
 html.lite .msg.pop{animation:none}
 html.lite nav,html.lite #s-thread .th,html.lite .mw-circle,html.lite .pf-back{background-color:#111114!important}
 html.lite #msgs.wall{background-image:none}
+/* animazione d'apertura senza sfocature (il filtro blur è tra le cose più pesanti per i telefoni lenti) */
+html.lite #intro *,html.lite #intro.out .vi-stage,html.lite #intro.out-fast .vi-stage{filter:none!important}
+/* niente ombre del testo */
+html.lite *{text-shadow:none!important}
 /* ---------- invio SOS: tempo stimato ---------- */
 .send-eta{display:flex;align-items:center;justify-content:center;gap:8px;min-height:22px;margin:2px 0 4px;font-size:13.5px;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
 .send-eta .eta-dot{width:8px;height:8px;border-radius:50%;background:var(--red2);animation:blink 1s steps(1) infinite}

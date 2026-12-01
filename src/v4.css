@@ -373,12 +373,15 @@ html.dz .me4-banner:not(.img){background:linear-gradient(135deg,#132A52 0%,#1F4F
 #s-ai{position:relative;background:var(--bg)}
 #s-ai::before{content:'';position:absolute;right:-120px;top:180px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(156,140,255,.16),rgba(156,140,255,0) 70%);pointer-events:none}
 #s-ai>*{position:relative}
-.ai4-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 0;flex:none}
+.ai4-top{display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:10px 14px 0;flex:none}
 .ai4-list{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:var(--s1);color:var(--ink2);font-size:13.5px;font-weight:700;flex:none}
 .ai4-list .i{width:18px;height:18px}
+.ai4-back{width:44px;height:44px;border-radius:50%;background:var(--s1);color:var(--ink);display:grid;place-items:center;flex:none}
+.ai4-back .i{width:20px;height:20px;stroke-width:2}
 .ai4-new{width:44px;height:44px;border-radius:50%;background:var(--s1);color:var(--ink);display:grid;place-items:center;flex:none}
 .ai4-new .i{width:19px;height:19px;stroke-width:2}
 .ai4-ttl{flex:1;min-width:0;text-align:center}
+.ai4-top .ai4-new{margin-left:auto}
 .ai4-ttl b{display:block;font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ai4-ttl span{display:block;font-size:11.5px;color:var(--mute)}
 #s-ai #ai-msgs{flex:1;min-height:0;overflow-y:auto;padding:12px 16px 12px}

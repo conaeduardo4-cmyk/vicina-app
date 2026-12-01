@@ -77,10 +77,30 @@ export function boot(api, native) {
   // Modalità leggera: sui telefoni Android più vecchi o con poca memoria niente sfocature, ombre pesanti e animazioni continue
   const lowEnd = (() => {
     const n = navigator, ua = n.userAgent || '', av = Number((ua.match(/Android (\d+)/) || [])[1] || 99);
-    return (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || av < 10;
+    const cv = Number((ua.match(/Chrome\/(\d+)/) || [])[1] || 999);   // WebView mai aggiornato: motore vecchio e lento
+    return (n.deviceMemory && n.deviceMemory <= 4) || (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || av < 10 || cv < 90;
   })();
   if (prefs.lite === undefined) prefs.lite = lowEnd;
   document.documentElement.classList.toggle('lite', !!prefs.lite);
+  // Se il telefono fa fatica davvero (meno di ~35 immagini al secondo a riposo) la modalità leggera si accende da sola,
+  // a meno che la persona non l'abbia già scelta o spenta lei.
+  const probeFps = () => {
+    if (prefs.lite || prefs.liteUser || prefs.liteAuto || document.hidden) return;
+    const ts = []; let last = 0;
+    const step = now => {
+      if (last) ts.push(now - last); last = now;
+      if (ts.length < 90 && !document.hidden) return requestAnimationFrame(step);
+      if (ts.length < 60) return;
+      const med = ts.slice().sort((a, b) => a - b)[Math.floor(ts.length / 2)];
+      if (med > 28) {
+        prefs.lite = true; prefs.liteAuto = true; savePrefs();
+        document.documentElement.classList.add('lite');
+        toast('Ho attivato la modalità leggera: su questo telefono l\'app è più fluida. La trovi in Tu.');
+      }
+    };
+    requestAnimationFrame(step);
+  };
+  setTimeout(probeFps, 9000);
   const reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const GG = { f: { sola: 'sola', prot: 'protetta', amico: "un'amica", amicoS: 'Amica', pronta: 'pronta' }, m: { sola: 'solo', prot: 'protetto', amico: 'un amico', amicoS: 'Amico', pronta: 'pronto' } };
   const G = () => GG[st.p?.gender] || GG.f;
@@ -496,7 +516,8 @@ export function boot(api, native) {
   }
   async function xAggAI(btn) {
     btn.disabled = true; btn.textContent = 'L’assistente sta leggendo…';
-    const ev = xEvents().map(e => `- ${e[2].replace(/&#39;/g, "'")}: ${e[3]}`);
+    // ai fornitori dell'AI non mandiamo i nomi delle persone della cerchia: solo cosa è successo e quando
+    const ev = xEvents().map(e => `- ${e[2].replace(/&#39;/g, "'").replace(/^.+ ha chiesto aiuto$/, 'Una persona della tua cerchia ha chiesto aiuto')}: ${e[3]}`);
     const ctx = ev.length ? 'Cosa è successo di recente (dal più recente):\n' + ev.join('\n') : 'Nessun SOS di recente. La persona vuole sapere come prepararsi e cosa offre Vicina Extra.';
     try {
       const base = String(import.meta.env.VITE_SUPABASE_URL || '').replace(/\/+$/, ''), key = import.meta.env.VITE_SUPABASE_ANON_KEY || '';
@@ -1767,7 +1788,7 @@ export function boot(api, native) {
         ${toggleRow('lite', 'spark', 'amber', 'Modalità leggera', 'Niente sfocature, ombre e animazioni continue: tutto più fluido')}</div>`, 'lite-set');
   const onPref = e => {
     const k = e.target.dataset.pref; if (!k) return;
-    if (k === 'lite') { prefs.lite = e.target.checked; savePrefs(); native.haptic('light'); document.documentElement.classList.toggle('lite', !!prefs.lite); toast(prefs.lite ? 'Modalità leggera attiva: l\'app è più fluida' : 'Effetti grafici completi riattivati'); rMe(); return; }
+    if (k === 'lite') { prefs.lite = e.target.checked; prefs.liteUser = true; savePrefs(); native.haptic('light'); document.documentElement.classList.toggle('lite', !!prefs.lite); toast(prefs.lite ? 'Modalità leggera attiva: l\'app è più fluida' : 'Effetti grafici completi riattivati'); rMe(); return; }
     prefs[k] = e.target.checked; savePrefs(); native.haptic('light');
     if (k === 'voice') toast(prefs.voice ? 'Messaggio vocale attivo' : 'Messaggio vocale disattivato');
     else if (k === 'autoAudio') toast(prefs.autoAudio ? 'Dopo l\'SOS registrerò 30 secondi di audio' : 'Audio automatico spento');
@@ -2474,8 +2495,9 @@ export function boot(api, native) {
         case 'in-ack': await busy(t, async () => { await api.call('ackSos', { sosId: id }); st.dismissed.add(id); closeIncoming(); toast('Abbiamo avvisato che te ne occupi tu'); }); break;
         case 'in-chat': { const s = st.sosIn.find(x => x.id === id); st.dismissed.add(id); closeIncoming(); const c = s?.chats?.find(c => convs().some(x => x.id === c)); if (c) openThread(c); else tab('chat'); break; }
         case 'ai': closeSheet(); openAI(); break;
-        case 'ai-back': case 'ai-list': openAIList(); break;
+        case 'ai-list': openAIList(); break;
         case 'ail-back': show('s-ai', 'in-pop'); rAI(); break;
+        case 'ai-back': tab(st.tab || 'home', 'in-pop'); break;
         case 'ai-new': if (aiBusy) break; if (curScreen === 's-ai' && !ai.cur) { $('#ai-txt').focus(); break; } openAIChat(null); break;
         case 'ai-open': { if (t.dataset.swiped) break; const it = t.closest('.ail-item'); if (it?.classList.contains('open')) { it.classList.remove('open'); break; } openAIChat(id); break; }
         case 'ai-del': await aiDelete(id); break;

@@ -218,19 +218,19 @@ export function createTools(ctx) {
   const BLOOD = ['Non so', '0+', '0−', 'A+', 'A−', 'B+', 'B−', 'AB+', 'AB−'];
   function sheetMed() {
     const m = med();
-    openSheet(`<h2>Scheda medica</h2><p class="sub">Può salvare tempo prezioso ai soccorritori. Resta solo su questo telefono.</p>
+    openSheet(`<h2>Scheda medica</h2><p class="sub">Può salvare tempo prezioso ai soccorritori. Resta solo su questo telefono: va nell'SMS di SOS solo se lo attivi qui sotto.</p>
       <div class="field"><span>Gruppo sanguigno</span><div class="choice wrap" id="md-blood">${BLOOD.map(b => `<button data-b="${b}" class="${(m.blood || 'Non so') === b ? 'on' : ''}">${b}</button>`).join('')}</div></div>
       <label class="field"><span>Allergie</span><input id="md-all" maxlength="120" placeholder="Es. penicillina, arachidi" value="${esc(m.allergies)}"></label>
       <label class="field"><span>Farmaci che prendi</span><input id="md-meds" maxlength="120" placeholder="Es. insulina" value="${esc(m.meds)}"></label>
       <label class="field"><span>Patologie</span><input id="md-cond" maxlength="120" placeholder="Es. asma, diabete, epilessia" value="${esc(m.conditions)}"></label>
       <label class="field"><span>Altro da sapere</span><input id="md-notes" maxlength="160" placeholder="Es. porto le lenti a contatto" value="${esc(m.notes)}"></label>
-      <label class="row toggle-row"><i class="ic-dot red">${I('heart')}</i><div class="fl wrap"><b>Aggiungila agli SMS di SOS</b><span>I contatti senza app la ricevono insieme alla posizione</span></div><input type="checkbox" class="switch" id="md-sms" ${m.inSms !== false ? 'checked' : ''}></label>
+      <label class="row toggle-row"><i class="ic-dot red">${I('heart')}</i><div class="fl wrap"><b>Aggiungila agli SMS di SOS</b><span>Le tue informazioni sulla salute arrivano ai contatti che ricevono l'SMS</span></div><input type="checkbox" class="switch" id="md-sms" ${m.smsOk === true ? 'checked' : ''}></label>
       <button class="btn" data-a="med-save">Salva</button>
       ${hasMed(m) ? `<button class="btn ghost" data-a="med-show">${I('eye')}Mostra ai soccorritori</button>` : ''}`, 'med');
   }
   const hasMed = m => !!(m && ((m.blood && m.blood !== 'Non so') || m.allergies || m.meds || m.conditions || m.notes));
   function medicalLine() {
-    const m = med(); if (!hasMed(m) || m.inSms === false) return '';
+    const m = med(); if (!hasMed(m) || m.smsOk !== true) return '';   // dato sulla salute: solo se la persona l'ha scelto
     return 'Info mediche: ' + [m.blood && m.blood !== 'Non so' ? 'gruppo ' + m.blood : '', m.allergies && 'allergie ' + m.allergies, m.meds && 'farmaci ' + m.meds, m.conditions && 'patologie ' + m.conditions, m.notes].filter(Boolean).join('; ');
   }
   function medShow() {
@@ -751,7 +751,7 @@ export function createTools(ctx) {
       case 'where-maps': if (here) native.openMaps(here.lat, here.lng, 'La mia posizione'); return true;
       case 'med': closeSheet(); sheetMed(); return true;
       case 'med-save': {
-        const m = { blood: $('#md-blood .on')?.dataset.b || 'Non so', allergies: $('#md-all').value.trim(), meds: $('#md-meds').value.trim(), conditions: $('#md-cond').value.trim(), notes: $('#md-notes').value.trim(), inSms: $('#md-sms').checked };
+        const m = { blood: $('#md-blood .on')?.dataset.b || 'Non so', allergies: $('#md-all').value.trim(), meds: $('#md-meds').value.trim(), conditions: $('#md-cond').value.trim(), notes: $('#md-notes').value.trim(), smsOk: $('#md-sms').checked };
         ls.set(MK(), JSON.stringify(m)); closeSheet(); toast('Scheda medica salvata'); return true;
       }
       case 'med-show': medShow(); return true;

@@ -5,7 +5,19 @@ import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 import { darkPhysical, OFM } from './map-style.js';
+import { NEEDS_POLY, WORKER_POLY } from './compat.js';
 const LITE = () => document.documentElement.classList.contains('lite');
+
+// Telefoni vecchi: il motore della mappa lavora anche in un worker separato, dove le funzioni aggiunte da compat.js
+// non arrivano. Gliele mettiamo in testa al suo codice.
+let patched = false;
+async function patchWorker() {
+  if (patched || !NEEDS_POLY) return; patched = true;
+  try {
+    const src = await (await fetch(maplibregl.getWorkerUrl())).text();
+    maplibregl.setWorkerUrl(URL.createObjectURL(new Blob([WORKER_POLY + '\n' + src], { type: 'text/javascript' })));
+  } catch (e) { console.warn('worker mappa', e); }
+}
 
 async function pickStyle() {
   // verifica veloce che le mappe siano raggiungibili; se il nostro stile fallisce si ripiega su quello pronto
@@ -19,6 +31,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 export async function createMap(el, { onPick, interactive = true, center = null } = {}) {
   const style = await pickStyle();
   if (!style) throw Object.assign(new Error('Mappa non raggiungibile: controlla la connessione.'), { code: 'offline' });
+  await patchWorker();
   const map = new maplibregl.Map({
     container: el, style, center: center ? [center.lng, center.lat] : [12.5, 42.5], zoom: center ? 13.5 : 4.6,
     attributionControl: { compact: true }, pitchWithRotate: false, dragRotate: false, cooperativeGestures: false, interactive,

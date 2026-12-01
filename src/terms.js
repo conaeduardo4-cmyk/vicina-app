@@ -1,10 +1,10 @@
 // Termini d'uso di Vicina. Se cambi il testo in modo sostanziale aumenta TERMS_VERSION:
 // a tutti verrà chiesto di accettarli di nuovo.
-// ⚠ Completa i campi tra [PARENTESI QUADRE] e fai controllare il testo da un avvocato prima della pubblicazione.
-export const TERMS_VERSION = 1;
-export const TERMS_DATE = '6 ottobre 2026';
-export const TERMS_OWNER = '[NOME E COGNOME O RAGIONE SOCIALE DEL TITOLARE]';
-export const TERMS_CONTACT = '[EMAIL DI CONTATTO]';
+// Consiglio: fai rileggere il testo a un avvocato prima di uscire dalla beta.
+export const TERMS_VERSION = 2;
+export const TERMS_DATE = '1 dicembre 2026';
+export const TERMS_OWNER = 'Eduardo Cona e Flavio D\'Agostini';
+export const TERMS_CONTACT = 'conaeduardo4@gmail.com';
 export const PRIVACY_URL = '';   // es. 'https://tuosito.it/privacy' (informativa privacy completa)
 
 // Punti chiave mostrati prima di creare l'account e a ogni nuova versione dei termini
@@ -19,7 +19,7 @@ export const TERMS_KEY = [
 // Testo completo. Sezioni: [titolo, paragrafi[]]
 export const TERMS_SECTIONS = [
   ['1. Chi siamo e accettazione', [
-    `Vicina è un'app gratuita, attualmente in versione beta, messa a disposizione da ${TERMS_OWNER} (di seguito «noi» o «gli sviluppatori»). Contatti: ${TERMS_CONTACT}.`,
+    `Vicina è un'app gratuita, attualmente in versione beta, messa a disposizione da ${TERMS_OWNER} (di seguito «noi» o «gli sviluppatori»), che sono anche i titolari del trattamento dei dati personali. Contatti: <a href="mailto:${TERMS_CONTACT}">${TERMS_CONTACT}</a>.`,
     'Creando un account o usando l\'app accetti questi Termini d\'uso. Se non li accetti, non puoi usare Vicina.',
     'Per usare Vicina devi avere almeno 14 anni. Se sei minorenne, puoi usarla solo con il consenso di chi esercita la responsabilità genitoriale, che deve leggere questi termini insieme a te.'
   ]],
@@ -40,7 +40,8 @@ export const TERMS_SECTIONS = [
   ['5. Assistente con intelligenza artificiale', [
     'L\'assistente dà risposte generate automaticamente da sistemi di intelligenza artificiale di terzi. Le risposte possono essere <b>sbagliate, incomplete o non adatte</b> alla tua situazione.',
     'L\'assistente non è un servizio di soccorso e non fornisce consulenza medica, psicologica o legale. Non vede la tua posizione, le tue foto o le tue chat e non può avvisare nessuno. Non basare decisioni importanti sulle sue risposte: in emergenza chiama il 112.',
-    'Il testo che scrivi all\'assistente viene inviato ai fornitori del servizio di intelligenza artificiale (ad esempio Groq, Google, OpenRouter), che possono trattarlo anche fuori dall\'Unione Europea. Non scrivere dati personali sensibili.'
+    'Il testo che scrivi all\'assistente viene inviato ai fornitori del servizio di intelligenza artificiale (ad esempio Groq, Google, OpenRouter), che possono trattarlo anche fuori dall\'Unione Europea. Non scrivere dati personali sensibili.',
+    'Se nella scheda Vicina Extra tocchi «Cosa posso fare adesso?», all\'assistente arrivano solo data, ora e stato dei tuoi SOS recenti e di quelli che hai ricevuto, senza nomi, posizioni, foto o messaggi.'
   ]],
   ['6. I tuoi impegni', [
     'Ti impegni a usare Vicina in modo lecito e responsabile e in particolare a:',
@@ -54,7 +55,9 @@ export const TERMS_SECTIONS = [
   ]],
   ['8. Dati personali (in breve)', [
     'Quando invii un SOS, la tua cerchia riceve: nome, posizione (aggiornata finché non tocchi «Sono al sicuro»), due foto, l\'eventuale messaggio vocale e, se l\'hai inserito, il tuo numero di telefono. Le foto vengono cancellate dopo 7 giorni; gli SOS rimasti aperti vengono chiusi dopo 12 ore.',
+    'La scheda medica resta solo sul tuo telefono. Viene aggiunta all\'SMS di SOS solo se lo attivi tu nella scheda stessa: in quel caso le informazioni sulla salute che hai scritto arrivano ai contatti che ricevono l\'SMS. Puoi disattivarlo o cancellare la scheda quando vuoi.',
     'I dati sono conservati su server nell\'Unione Europea (Supabase, Francoforte); le notifiche passano da Firebase Cloud Messaging (Google). Puoi eliminare il tuo account e i tuoi dati in qualsiasi momento da Impostazioni → Elimina account.',
+    `Hai diritto di chiedere accesso, rettifica, cancellazione, limitazione e portabilità dei tuoi dati e di opporti al trattamento scrivendo a ${TERMS_CONTACT}. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).`,
     PRIVACY_URL ? `L'informativa privacy completa è disponibile qui: <a href="${PRIVACY_URL}" target="_blank" rel="noopener">${PRIVACY_URL}</a>.` : 'L\'informativa privacy completa ai sensi del Regolamento (UE) 2016/679 è disponibile su richiesta all\'indirizzo di contatto indicato sopra.'
   ]],
   ['9. Modifiche e sospensione', [
@@ -66,6 +69,6 @@ export const TERMS_SECTIONS = [
     'Se una clausola risultasse non valida, le altre restano valide.'
   ]],
   ['11. Contatti', [
-    `Per domande, segnalazioni o richieste sui tuoi dati: ${TERMS_CONTACT}.`
+    `Per domande, segnalazioni o richieste sui tuoi dati: <a href="mailto:${TERMS_CONTACT}">${TERMS_CONTACT}</a>.`
   ]]
 ];
