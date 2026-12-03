@@ -9,6 +9,11 @@
   --r:24px;--ease:cubic-bezier(.2,.8,.2,1);
   color-scheme:dark;
 }
+html[data-app="social"]{
+  --acc:#2FCB8C;--acc2:#7DF0C2;--accd:#0A7A58;--glow:rgba(47,203,140,.5);
+  --grad:radial-gradient(130% 160% at 0% 0%,#5CF0B4 0%,#14A673 50%,#075C42 100%);
+  --other:#7C6CFF;--other2:#B4A8FF;
+}
 html[data-app="extra"]{
   --acc:#7C6CFF;--acc2:#B4A8FF;--accd:#5B43F0;--glow:rgba(106,85,242,.55);
   --grad:radial-gradient(130% 160% at 0% 0%,#9C8CFF 0%,#5B43F0 50%,#2F2185 100%);
@@ -43,11 +48,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 .links{display:flex;gap:4px;margin-left:auto}
 .links a{padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--sub);transition:color .2s,background .2s}
 .links a:hover{color:var(--ink);background:var(--s1)}
-.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:16px;background:var(--s1);border:1px solid var(--line);isolation:isolate}
+.switch{position:relative;display:grid;grid-template-columns:repeat(3,auto);padding:4px;border-radius:16px;background:var(--s1);border:1px solid var(--line);isolation:isolate}
 .switch a{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:800;color:var(--sub);white-space:nowrap;transition:color .3s}
 .switch a.on{color:#fff}
 .switch a i{width:9px;height:9px;border-radius:50%;background:#E8192C;box-shadow:0 0 10px #E8192C}
 .switch a + a i{background:#7C6CFF;box-shadow:0 0 10px #7C6CFF}
+.switch a + a + a i{background:#3FE0A1;box-shadow:0 0 10px #3FE0A1}
 .switch .pill{position:absolute;z-index:0;top:4px;bottom:4px;border-radius:12px;background:var(--grad);box-shadow:0 10px 26px -10px var(--glow);transition:left .5s var(--ease),width .5s var(--ease),background .5s}
 .cta-top{height:40px;padding:0 16px;border-radius:12px;background:var(--ink);color:#09090B;font-weight:800;font-size:14px;display:flex;align-items:center;gap:7px}
 .cta-top svg{width:17px;height:17px}
@@ -246,7 +252,7 @@ footer a{color:var(--ink2)}
   .wrap{width:calc(100% - 32px)}
   .top .wrap{height:62px;gap:10px}
   .brand span{display:none}
-  .switch{margin-left:auto}.switch a{padding:0 11px;font-size:13px}
+  .switch{margin-left:auto}.switch a{padding:0 10px;font-size:13px}.switch .full{display:none}
   .cta-top{display:none}
   .g2,.g3,.g4{grid-template-columns:1fr}
   .phone{width:250px}

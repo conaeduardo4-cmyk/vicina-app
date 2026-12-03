@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="it" data-app="social">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vicina Social · persone ed eventi vicino a te</title>
+<meta name="description" content="Il social della famiglia Vicina: post, storie, eventi dal vivo organizzati da profili verificati, amici sulla mappa e messaggi con richieste. Dai 14 anni, con regole pensate per i ragazzi. Gratis.">
+<meta name="theme-color" content="#07070A">
+<meta property="og:title" content="Vicina Social · persone ed eventi vicino a te">
+<meta property="og:description" content="Post, storie, eventi con verifica del volto, amici sulla mappa. Gratis, Android e iPhone.">
+<meta property="og:image" content="/img/s/feed.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.rules{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.rules ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.rules li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--s1);border:1px solid var(--line)}
+.rules li .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(47,203,140,.14);color:var(--acc2);flex:none}
+.rules li b{display:block;font-size:16px}.rules li span{color:var(--sub);font-size:14.5px}
+.duo{display:flex;gap:18px;justify-content:center}
+.duo .phone:nth-child(2){margin-top:60px}
+@media (max-width:980px){.rules{grid-template-columns:1fr}.duo .phone:nth-child(2){margin-top:30px}}
+@media (max-width:620px){.duo .phone.sm{width:46%}}
+</style>
+</head>
+<body>
+<script src="/assets/sprite.js"></script>
+<canvas id="aurora" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div><div id="cursor" aria-hidden="true"></div><div id="progress" aria-hidden="true"></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/social/" aria-label="Vicina Social, inizio pagina"><span class="logo"><svg><use href="#i-social"/></svg></span><span>Vicina Social</span></a>
+  <nav class="switch" aria-label="Scegli l'app"><span class="pill" aria-hidden="true"></span><a href="/"><i></i>Vicina</a><a href="/extra/"><i></i><span class="full">Vicina </span>Extra</a><a class="on" href="/social/" aria-current="page"><i></i><span class="full">Vicina </span>Social</a></nav>
+  <nav class="links" aria-label="Sezioni"><a href="#funzioni">Funzioni</a><a href="#eventi">Eventi</a><a href="#sicurezza">Sicurezza</a><a href="#faq">Domande</a></nav>
+  <a class="cta-top" href="#scarica" data-mag><svg class="i"><use href="#i-down"/></svg>Scarica</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow" data-r><i class="dot"></i>Nuova · versione <b data-rel="v">1.0.0</b> · Android e iPhone</span>
+    <h1 class="mega" data-r style="--d:1">Le persone<br>vicine, <span class="grad-t">dal vivo.</span></h1>
+    <p class="lead" data-r style="--d:2">Post, storie, mi piace e commenti con i tuoi amici. Eventi a cui unirti, organizzati solo da profili verificati. E, se lo vuoi, gli amici sulla mappa in tempo reale.</p>
+    <div class="acts" data-r style="--d:3">
+      <a class="btn main" href="/VicinaSocial.apk" data-modal="m-android" data-mag><svg class="i"><use href="#i-android"/></svg><span class="bt">Scarica per Android<small>APK · gratis · <span data-rel-size="apk">8 MB</span></small></span></a>
+      <a class="btn ghost" href="#scarica" data-modal="m-ios" data-mag><svg class="i"><use href="#i-apple"/></svg><span class="bt">iPhone<small>IPA da firmare</small></span></a>
+    </div>
+  </div>
+  <div class="stage" data-r="z">
+    <div class="float"><div class="phone" data-tilt="14" data-car="2600"><div class="scr"><img src="/img/s/feed.webp" alt="Il feed con post e storie"><img src="/img/s/eventi.webp" alt="Gli eventi vicino a te"><img src="/img/s/evento.webp" alt="Un evento a cui unirsi"><img src="/img/s/storia.webp" alt="Una storia"><img src="/img/s/tu.webp" alt="Il profilo verificato"></div><span class="island"></span><span class="shine"></span></div></div>
+    <div class="chip-f" style="left:-30px;top:16%"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span>Profilo verificato<small>scansione 3D del volto</small></span></div>
+    <div class="chip-f" style="right:-24px;top:48%"><span class="ic"><svg class="i"><use href="#i-calendar"/></svg></span><span>Calcetto 5 contro 5<small>3 su 10 partecipanti</small></span></div>
+    <div class="chip-f" style="left:-14px;bottom:12%"><span class="ic"><svg class="i"><use href="#i-lock"/></svg></span><span>Richiesta di messaggio<small>accetti solo se vuoi</small></span></div>
+  </div>
+</div>
+<div class="wrap sw2"><div class="stats">
+  <div class="stat" data-r><b data-count="14" data-suf="+">0</b><span>anni per iscriversi</span></div>
+  <div class="stat" data-r style="--d:1"><b data-count="24" data-suf=" h">0</b><span>e le storie spariscono</span></div>
+  <div class="stat" data-r style="--d:2"><b data-count="1">0</b><span>account per Vicina, Extra e Social</span></div>
+  <div class="stat" data-r style="--d:3"><b data-count="0" data-suf=" €">0</b><span>gratis, senza pubblicità</span></div>
+</div></div></section>
+
+<div class="marquee" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+<section id="funzioni"><div class="wrap">
+  <div class="head center" data-r><p class="kicker">Funzioni</p><h2 class="big">Un social vero, con le regole giuste.</h2><p class="lead center">Tutto quello che ti aspetti da un social, più quello che serve per incontrarsi davvero in sicurezza.</p></div>
+  <div class="grid g4">
+    <div class="card feat" data-r><div class="ic"><svg class="i"><use href="#i-heart"/></svg></div><h3>Post e mi piace</h3><p>Testo e foto, mi piace e commenti. Scegli se pubblicare per gli amici o per tutti.</p></div>
+    <div class="card feat" data-r style="--d:1"><div class="ic"><svg class="i"><use href="#i-camera"/></svg></div><h3>Storie</h3><p>Una foto con didascalia che vedono i tuoi amici e sparisce dopo 24 ore.</p></div>
+    <div class="card feat" data-r style="--d:2"><div class="ic"><svg class="i"><use href="#i-map"/></svg></div><h3>Amici sulla mappa</h3><p>Solo se la attivi, solo per gli amici. Si spegne da sola dopo 2 ore.</p></div>
+    <div class="card feat" data-r style="--d:3"><div class="ic"><svg class="i"><use href="#i-chat"/></svg></div><h3>Messaggi</h3><p>Chat con gli amici. Chi non lo è ti manda una richiesta: decidi tu.</p></div>
+  </div>
+</div></section>
+
+<section id="eventi" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap rules">
+  <div data-r="l">
+    <p class="kicker">Eventi</p><h2 class="big">Ci si vede lì.</h2>
+    <p class="lead">Una partita, una pulizia del parco, un aperitivo con i giochi da tavolo. Chiunque può unirsi; per organizzare serve la verifica del volto.</p>
+    <ul>
+      <li><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><span><b>Chi organizza è una persona reale</b><span>La scansione 3D chiede movimenti che una foto non può fare. Avviene sul telefono: non salviamo né foto né volto.</span></span></li>
+      <li><span class="ic"><svg class="i"><use href="#i-people"/></svg></span><span><b>Posti, orari, luogo</b><span>Vedi quanti partecipano, ti unisci con un tocco e apri il posto nelle mappe.</span></span></li>
+      <li><span class="ic"><svg class="i"><use href="#i-lock"/></svg></span><span><b>Solo maggiorenni, se serve</b><span>Chi organizza può limitare l'evento agli adulti.</span></span></li>
+    </ul>
+  </div>
+  <div class="duo" data-r="r">
+    <div class="phone sm" data-tilt="10"><div class="scr"><img class="on" src="/img/s/eventi.webp" alt="L'elenco degli eventi"></div><span class="island"></span></div>
+    <div class="phone sm" data-tilt="10"><div class="scr"><img class="on" src="/img/s/evento.webp" alt="La scheda di un evento"></div><span class="island"></span></div>
+  </div>
+</div></section>
+
+<section id="sicurezza"><div class="wrap rules">
+  <div class="duo" data-r="l">
+    <div class="phone sm" data-tilt="10"><div class="scr"><img class="on" src="/img/s/richiesta.webp" alt="Una richiesta di messaggio con Accetta, Rifiuta e Blocca"></div><span class="island"></span></div>
+    <div class="phone sm" data-tilt="10"><div class="scr"><img class="on" src="/img/s/tu.webp" alt="Il profilo con la verifica del volto"></div><span class="island"></span></div>
+  </div>
+  <div data-r="r">
+    <p class="kicker">Sicurezza dai 14 anni</p><h2 class="big">Pensata per i ragazzi.</h2>
+    <p class="lead">Le regole non sono un'opzione: le applica il server, per tutti.</p>
+    <ul>
+      <li><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><span><b>Un adulto scrive a un minorenne solo con una richiesta</b><span>E solo se ha verificato il volto. Il ragazzo accetta, rifiuta o blocca. Nelle richieste link, numeri ed email sono nascosti.</span></span></li>
+      <li><span class="ic"><svg class="i"><use href="#i-eye"/></svg></span><span><b>Post dei minorenni solo per gli amici</b><span>E gli adulti che non sono amici non li trovano nella ricerca.</span></span></li>
+      <li><span class="ic"><svg class="i"><use href="#i-x"/></svg></span><span><b>Blocca e segnala tutto</b><span>Profili, post, commenti, storie, eventi. Chi blocchi sparisce del tutto.</span></span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="scarica" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="head center" data-r><p class="kicker">Scarica Vicina Social <span data-rel="v">1.0.0</span></p><h2 class="big">Gratis. Android e iPhone.</h2><p class="lead center">Aggiornata il <span data-rel="date">—</span>. Se hai già Vicina o Vicina Extra, entri con lo stesso account.</p></div>
+  <div class="dl">
+    <div class="card plat" data-r="l">
+      <div class="ph"><span class="os"><svg class="i"><use href="#i-android"/></svg></span><div><h3>Android</h3><span class="tag">NUOVA</span></div></div>
+      <div class="kv"><div><b data-rel="v">1.0.0</b><span>versione</span></div><div><b data-rel-size="apk">8 MB</b><span>file APK</span></div><div><b>7.0+</b><span>Android</span></div></div>
+      <ol class="how"><li>Tocca «Scarica APK» e conferma il download.</li><li>Apri il file e, se richiesto, consenti l'installazione.</li><li>Tocca «Installa». Se Play Protect blocca: «Altri dettagli» → «Installa comunque».</li></ol>
+      <a class="btn main" href="/VicinaSocial.apk" data-modal="m-android"><svg class="i"><use href="#i-down"/></svg>Scarica APK</a>
+    </div>
+    <div class="card plat" data-r="r">
+      <div class="ph"><span class="os"><svg class="i"><use href="#i-apple"/></svg></span><div><h3>iPhone</h3><span class="tag beta">NUOVA · NON FIRMATA</span></div></div>
+      <div class="kv"><div><b data-rel="v">1.0.0</b><span>versione</span></div><div><b data-rel-size="ipa">6 MB</b><span>file IPA</span></div><div><b>15+</b><span>iOS</span></div></div>
+      <ol class="how"><li>Scarica l'IPA.</li><li>Firmalo e installalo con Sideloadly, AltStore o SideStore.</li><li>Autorizza il profilo in Impostazioni → Generali → VPN e gestione dispositivi.</li></ol>
+      <a class="btn ghost" href="#" data-modal="m-ios"><svg class="i"><use href="#i-down"/></svg>Scarica IPA</a>
+    </div>
+  </div>
+  <div class="card notes" data-rel-box hidden><b>Novità della versione <span data-rel="v"></span></b><p data-rel="notes" style="margin-top:6px;white-space:pre-line"></p></div>
+</div></section>
+
+<section id="faq" style="padding-top:40px"><div class="wrap">
+  <div class="head center" data-r><p class="kicker">Domande</p><h2 class="big">Quello che ci chiedono.</h2></div>
+  <div class="faq" data-r>
+    <input class="inp" id="faq-q" type="search" placeholder="Cerca una domanda…" aria-label="Cerca tra le domande">
+    <div class="qa"><button aria-expanded="false"><span>Serve un account nuovo?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><div><p>No: è lo stesso di Vicina e Vicina Extra. La prima volta scegli solo il nome utente e il nome che vedono gli altri.</p></div></div></div>
+    <div class="qa"><button aria-expanded="false"><span>Da che età si può usare?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><div><p>Dai 14 anni. L'età viene dalla data di nascita del profilo. Fino a 17 anni valgono regole in più: post solo per gli amici, niente ricerca da parte di adulti sconosciuti, messaggi degli adulti solo come richiesta.</p></div></div></div>
+    <div class="qa"><button aria-expanded="false"><span>Cos'è la verifica del volto?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><div><p>Una scansione 3D di meno di un minuto: guardi la fotocamera, giri la testa, chiudi gli occhi. Succede tutto sul telefono e non salviamo foto né il modello del volto, solo che la verifica è riuscita. Serve per creare eventi e per scrivere a chi ha meno di 18 anni.</p></div></div></div>
+    <div class="qa"><button aria-expanded="false"><span>Chi vede dove sono?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><div><p>Nessuno, finché non attivi la posizione. Poi solo i tuoi amici, mentre l'app è aperta. Si spegne da sola dopo 2 ore e, quando la togli, si cancella subito.</p></div></div></div>
+    <div class="qa"><button aria-expanded="false"><span>Posso eliminare tutto?</span><svg class="i"><use href="#i-plus"/></svg></button><div class="ans"><div><p>Sì, da «Tu» → «Elimina il profilo Social»: post, storie, commenti, amicizie, messaggi ed eventi creati da te. L'account Vicina resta.</p></div></div></div>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap" data-r="z">
+  <span class="eyebrow"><i class="dot"></i>Gratis · Android e iPhone</span>
+  <h2 class="mega">Meno schermo,<br><span class="grad-t">più persone.</span></h2>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn main" href="/VicinaSocial.apk" data-modal="m-android" data-mag><svg class="i"><use href="#i-android"/></svg>Scarica per Android</a><a class="btn ghost" href="/" data-mag>Scopri Vicina</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><b style="color:var(--ink)">Vicina Social</b> · versione <span data-rel="v">1.0.0</span> · © 2026 · Fatto da Eduardo Cona e Flavio D'Agostini</span><span><a href="/">Vicina</a> · <a href="/extra/">Vicina Extra</a> · <a href="https://github.com/conaeduardo4-cmyk/Vicina-Social/releases">Tutte le versioni</a></span><span style="width:100%">In caso di pericolo chiama il 112. Per i minori in difficoltà: 114 Emergenza Infanzia.</span></div></footer>
+
+<div class="modal" id="m-android" role="dialog" aria-modal="true" aria-labelledby="ma-t"><div class="box">
+  <h3 id="ma-t">Installa Vicina Social su Android</h3><p style="margin-top:6px">Il download parte subito. Poi:</p>
+  <ol><li>Apri <b data-rel-name="apk">VicinaSocial.apk</b> dalle notifiche o da Download.</li><li>Se richiesto, consenti l'installazione da questa fonte.</li><li>Tocca «Installa».</li></ol>
+  <div class="row"><button class="btn ghost" data-close>Annulla</button><a class="btn main" href="/VicinaSocial.apk" data-rel-href="apk" data-close>Ho capito, scarica</a></div>
+</div></div>
+<div class="modal" id="m-ios" role="dialog" aria-modal="true" aria-labelledby="mi-t"><div class="box">
+  <h3 id="mi-t">Vicina Social per iPhone</h3><p style="margin-top:6px">Prima di scaricare:</p>
+  <ol><li>L'IPA <b>non è firmato</b>: si installa con Sideloadly, AltStore o SideStore e il tuo Apple ID.</li><li>Con un Apple ID gratuito dura <b>7 giorni</b>, poi va rifirmato.</li><li>È la prima versione: <b>può avere bug</b>.</li></ol>
+  <label class="check"><input type="checkbox" id="ios-ok">Ho capito che è un IPA non firmato.</label>
+  <div class="row"><button class="btn ghost" data-close>Annulla</button><a class="btn main" href="/VicinaSocial.ipa" data-rel-href="ipa" data-needs="ios-ok">Scarica IPA</a></div>
+</div></div>
+
+<script src="/assets/site.js"></script>
+<script>
+(() => {
+  const { $ } = SITE, I = ICON;
+  const MQ = [['heart', 'Post e mi piace'], ['camera', 'Storie di 24 ore'], ['chat', 'Commenti'], ['people', 'Amici'], ['calendar', 'Eventi dal vivo'], ['scan', 'Verifica del volto'], ['map', 'Amici sulla mappa'], ['lock', 'Richieste di messaggio'], ['x', 'Blocca e segnala'], ['social', 'Un account per tre app']];
+  const one = MQ.map(([i, t]) => `<span>${I(i)}${t}</span>`).join(''); $('#mq').innerHTML = one + one;
+  SITE.release('conaeduardo4-cmyk/Vicina-Social', { apk: /^VicinaSocial\.apk$/, ipa: /^VicinaSocial\.ipa$/ });
+})();
+</script>
+</body>
+</html>
