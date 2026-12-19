@@ -712,3 +712,10 @@ html.lite .x-phone,html.lite .x-ic::after{animation:none}
 .x-ai{padding-bottom:12px}
 .x-ai-t{margin:0 14px;padding:12px 14px;border-radius:16px;background:var(--s2,#1C1C22);font-size:14px;line-height:1.5}
 .x-ai-b{margin:10px 14px 0!important;width:calc(100% - 28px)!important}
+
+/* Vicina Social (verde) */
+#s-home.v4 .h4-social{margin-top:10px;background:linear-gradient(120deg,rgba(47,203,140,.16),rgba(47,203,140,.04) 60%),var(--s1);border-color:rgba(63,224,161,.24)}
+.h4-social .sq{background:linear-gradient(145deg,#5CF0B4,#14A673)!important;color:#04140D!important}
+.x-eye.so{color:#7DF0C2}
+.x-phone.so{box-shadow:0 30px 60px -24px rgba(20,166,115,.6)}
+.x-btn.so{background:linear-gradient(180deg,#3FE0A1,#14A673)!important;color:#04140D!important}

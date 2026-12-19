@@ -537,6 +537,66 @@ export function boot(api, native) {
     return d;
   }
 
+  /* ================= «Accedi con Vicina» (per Vicina Extra e Vicina Social) ================= */
+  // L'altra app apre vicina://sso?app=…&ch=… ; qui chiedi conferma e le restituiamo un codice monouso.
+  // Il codice funziona solo con la chiave segreta rimasta nell'altra app (PKCE): intercettarlo non serve.
+  const SSO_APPS = { extra: ['Vicina Extra', 'vicinaextra://sso'], social: ['Vicina Social', 'vicinasocial://sso'] };
+  async function ssoAsk(url) {
+    const q = new URLSearchParams((url.split('?')[1] || '').split('#')[0]), app = q.get('app'), ch = q.get('ch') || '', A = SSO_APPS[app];
+    if (!A || !/^[A-Za-z0-9_-]{43}$/.test(ch)) { toast('Richiesta di accesso non valida'); return; }
+    const who = [st.p?.name, st.p?.surname].filter(Boolean).join(' ');
+    const ok = await dialog({ title: `Accedere a ${A[0]}?`, text: `${A[0]} userà il tuo account Vicina${who ? ` (${who}, ${st.email})` : st.email ? ` (${st.email})` : ''}. Ritrovi nome, foto e profilo. Puoi uscire quando vuoi.`, ok: 'Continua', cancel: 'Annulla' });
+    if (!ok) { native.openUrl(A[1] + '?error=annullato'); return; }
+    try { const code = await api.ssoCode(ch, app); native.openUrl(A[1] + '?code=' + encodeURIComponent(code)); }
+    catch (e) { toast(e.message || 'Accesso non riuscito, riprova'); }
+  }
+
+  /* ================= Vicina Social: la terza app della famiglia ================= */
+  const SOCIAL = { pkg: 'it.vicina.social', scheme: 'vicinasocial://', apk: 'https://github.com/conaeduardo4-cmyk/Vicina-Social/releases/latest/download/VicinaSocial.apk', ipa: 'https://github.com/conaeduardo4-cmyk/Vicina-Social/releases/latest/download/VicinaSocial.ipa', web: 'https://vicina.netlify.app/social/' };
+  const sShots = ['feed', 'eventi', 'storia', 'tu'].map(n => `altra/social-${n}.webp`);
+  let sInstalled = false, sFrom = 's-home';
+  async function rSocialApp() {
+    sInstalled = !!(await native.appInstalled?.(SOCIAL.pkg));
+    $('#so-chip').textContent = sInstalled ? 'Installata' : native.update?.autoInstall ? 'Non installata' : 'Android e iPhone';
+    $('#so-chip').classList.toggle('ok', sInstalled);
+    $('#so-body').innerHTML = `
+      <div class="x-hero">
+        <div class="fl"><p class="x-eye so">LA TERZA APP</p><h1 class="x-title">Vicina Social</h1><p class="x-lead">Post, storie con la musica ed eventi dal vivo con le persone vicine. Chi organizza un incontro ha verificato il volto.</p></div>
+        <div class="x-phone so" aria-hidden="true"><div class="x-scr">${sShots.map((u, i) => `<img src="${u}" alt="" style="--i:${i};--n:${sShots.length}" loading="lazy">`).join('')}</div><span class="x-notch"></span></div>
+      </div>
+      ${sInstalled ? `<button class="btn x-btn so" data-a="so-open">${I('people')}Apri Vicina Social</button>` : `<button class="btn x-btn so" data-a="so-install">${I('share')}${native.update?.autoInstall ? 'Installa Vicina Social' : 'Scarica Vicina Social'}</button>`}
+      <h2 class="x-h">Cosa trovi</h2>
+      <div class="v4-card">
+        ${xRow('camera', 'green', 'Post e storie', 'Filtri, testo, disegni e musica; le storie più belle restano in evidenza')}
+        ${xRow('people', 'blue', 'Follower e amici', 'Se vi seguite a vicenda diventate amici')}
+        ${xRow('clock', 'amber', 'Eventi dal vivo', 'Per crearli serve la verifica del volto, unirsi è libero')}
+        ${xRow('pin', 'green', 'Amici sulla mappa', 'Solo se la accendi, solo agli amici, si spegne dopo 2 ore')}
+      </div>
+      <h2 class="x-h">Vicina e Vicina Social insieme</h2>
+      <div class="v4-card">
+        ${xRow('key', 'red', 'Accedi con Vicina', 'In Vicina Social tocca «Accedi con Vicina»: confermi qui e sei dentro, senza password')}
+        ${xRow('user', 'violet', 'Stesso account', 'Nome, foto e data di nascita sono quelli di Vicina')}
+        ${xRow('shield', 'green', 'Pensata per i ragazzi', 'Dai 14 anni: gli adulti scrivono ai minorenni solo con una richiesta')}
+      </div>
+      <p class="v4-note">Vicina Social non sostituisce Vicina: per un’emergenza usa l’SOS di Vicina o chiama il 112.</p>`;
+  }
+  function openSocialApp() { if (curScreen !== 's-social') { sFrom = curScreen; show('s-social', 'in-push'); } rSocialApp(); }
+  const sBack = () => { const k = TABS_BY_SCREEN[sFrom]; if (k) tab(k, 'in-pop'); else show(sFrom || 's-home', 'in-pop'); };
+  async function socialInstall(btn) {
+    const plat = native.isNative ? (native.update?.autoInstall ? 'android' : 'ios') : 'web';
+    const lab = btn.innerHTML; btn.disabled = true;
+    try {
+      if (plat === 'android') {
+        if (!(await native.update.canInstall())) { toast('Consenti a Vicina di installare app, poi tocca di nuovo «Installa»'); await native.update.openInstallSettings(); return; }
+        await native.update.install(SOCIAL.apk, p => { btn.textContent = `Scarico Vicina Social… ${Math.round(p)}%`; }, 'vicina-social.apk');
+      } else if (plat === 'ios' && native.update?.saveIpa) {
+        const f = await native.update.saveIpa(SOCIAL.ipa, 'VicinaSocial.ipa', p => { btn.textContent = `Scarico… ${Math.round(p)}%`; });
+        toast('Scaricata in File › Vicina › Aggiornamenti'); await native.update.shareFile?.(f.uri, 'Vicina Social');
+      } else native.openUrl(SOCIAL.web);
+    } catch (e) { toast(e?.message || 'Download non riuscito, riprova'); native.openUrl(SOCIAL.web); }
+    finally { btn.disabled = false; btn.innerHTML = lab; }
+  }
+
   let htFrom = 's-home';
   function sheetHomeTools() {
     closeSheet();
@@ -1758,6 +1818,7 @@ export function boot(api, native) {
       </div>
       <div class="v4-card">
         ${meRow('open-extra', 'heart', 'violet', 'Vicina Extra', 'App sorella')}
+        ${meRow('open-social', 'people', 'green', 'Vicina Social', 'Post, storie ed eventi')}
         ${meRow('guide', 'book', 'violet', 'Guida rapida')}
         ${meRow('ai', 'ai', 'red', 'Assistente')}
         ${meRow('terms-read', 'alert', 'amber', 'Termini d\'uso e limiti')}
@@ -2275,6 +2336,13 @@ export function boot(api, native) {
   native.vx?.onUrl?.(url => {
     if (!/^vicina:/i.test(url || '')) return;
     if (/^vicina:\/\/auth/i.test(url)) { native.closeAuth?.(); api.oauthFinish?.(url).catch(e => toast(oauthMsg(e))); return; }
+    if (/^vicina:\/\/sso/i.test(url)) {
+      if (url === lastLink.u && Date.now() - lastLink.t < 4000) return;
+      lastLink = { u: url, t: Date.now() };
+      const go = () => ssoAsk(url);
+      if (st.uid && st.p) go(); else { pendingAdd = go; toast('Accedi a Vicina: poi confermi l’accesso all’altra app'); }
+      return;
+    }
     if (url === lastLink.u && Date.now() - lastLink.t < 4000) return;
     if (/[?&]d=/.test(url)) extraLink(url);
     if (/^vicina:\/\/extra/i.test(url)) { lastLink = { u: url, t: Date.now() }; if (st.uid && st.p) openExtraScreen(); return; }
@@ -2424,6 +2492,10 @@ export function boot(api, native) {
         case 'cf': st.cf = t.dataset.k || 'all'; rCircle(); break;
         case 'home-tools': sheetHomeTools(); break;
         case 'open-extra': openExtraScreen(); break;
+        case 'open-social': openSocialApp(); break;
+        case 'so-back': sBack(); break;
+        case 'so-open': if (!(await native.openApp?.(SOCIAL.pkg, '', SOCIAL.scheme + 'feed'))) native.openUrl(SOCIAL.web); break;
+        case 'so-install': socialInstall(t); break;
         case 'x-back': xBack(); break;
         case 'x-open': openExtra(t.dataset.u || 'vicina'); break;
         case 'x-install': installExtra(t); break;

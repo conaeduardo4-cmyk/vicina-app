@@ -94,6 +94,12 @@ export function createApi(env) {
       if (error) throw aerr(error);
       return { needsConfirm: !data.session };
     },
+    // «Accedi con Vicina» da Vicina Extra o Vicina Social: codice monouso (3 minuti) legato alla chiave dell'app che lo chiede
+    async ssoCode(challenge, app) {
+      const { data, error } = await sb.rpc('vicina_sso_create', { p_challenge: challenge, p_app: app });
+      if (error) throw new Error(/TROPPI/.test(error.message) ? 'Troppi accessi di seguito: riprova tra qualche minuto' : 'Accesso non riuscito, riprova');
+      return data;
+    },
     // accesso con Google / Apple (OAuth di Supabase, flusso PKCE)
     async providers() {
       try {

@@ -21,6 +21,8 @@ if (fs.existsSync(man)) {
   // Vicina Extra: per sapere se è installata e aprirla dalla Home (Android 11+ chiede di dichiararlo)
   if (!s.includes('it.vicina.extra')) s = s.includes('</queries>') ? s.replace('</queries>', '    <package android:name="it.vicina.extra" />\n    </queries>')
     : s.replace('</manifest>', '    <queries>\n        <package android:name="it.vicina.extra" />\n    </queries>\n</manifest>');
+  // Vicina Social: per sapere se è installata e aprirla
+  if (!s.includes('it.vicina.social')) s = s.replace('</queries>', '    <package android:name="it.vicina.social" />\n    </queries>');
   fs.writeFileSync(man, s); log('permessi e canale notifiche');
 
   // Aggiornamenti automatici: plugin nativo che scarica il nuovo APK e apre l'installer
